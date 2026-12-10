@@ -1,5 +1,5 @@
 {
- "changed": "2026-12-10T18:22:21.007917Z",
+ "changed": "2026-12-10T20:39:12.083424Z",
  "names": [
   "Harry",
   "Lindsay"
@@ -32,6 +32,20 @@
    "kind": "nightstand",
    "label": "Right nightstand",
    "note": "Right as you face the bed. Open shelf and 2 drawers"
+  },
+  {
+   "id": "bin-clear-1",
+   "room": "tubs",
+   "kind": "bin",
+   "label": "Clear bin 1",
+   "note": "Sterilite 15 qt latch bin. Home not picked yet"
+  },
+  {
+   "id": "bin-clear-2",
+   "room": "tubs",
+   "kind": "bin",
+   "label": "Clear bin 2",
+   "note": "Sterilite 15 qt latch bin. Home not picked yet"
   },
   {
    "id": "front-closet",
@@ -192,6 +206,27 @@
    "kind": "basket",
    "label": "Cubby 9",
    "note": "Bottom row, right. Gray fabric bin"
+  },
+  {
+   "id": "tub-gray-1",
+   "room": "tubs",
+   "kind": "tub",
+   "label": "Gray tub 1",
+   "note": "Large gray tote with a masking-tape label on the front. Home not picked yet"
+  },
+  {
+   "id": "tub-gray-2",
+   "room": "tubs",
+   "kind": "tub",
+   "label": "Gray tub 2",
+   "note": "Large gray tote, no label. Home not picked yet"
+  },
+  {
+   "id": "tub-plum",
+   "room": "tubs",
+   "kind": "tub",
+   "label": "Plum tub",
+   "note": "Large plum-colored tote. Home not picked yet"
   }
  ],
  "items": [
@@ -199,7 +234,7 @@
    "id": "frt-tote",
    "name": "canvas tote bag",
    "qty": 1,
-   "owner": 2,
+   "owner": 1,
    "cat": "Clothing & accessories",
    "status": "keep",
    "note": "Rome print, hanging on the rod",
