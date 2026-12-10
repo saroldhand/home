@@ -56,8 +56,8 @@ footer button{font:inherit;color:var(--acc);background:none;border:0;padding:8px
 <script>
 {
 const EDIT='https://claude.ai/artifact/N9uM6Vsh4UUGodkNzgnozk';
-const RN={kitchen:'Kitchen',bath:'Bathroom',bed:'Bedroom',living:'Living room',hall:'Hall closet',office:'Office',laundry:'Laundry',storage:'Storage',other:'Other'};
-const KN={tub:'Tub',drawer:'Drawer',shelf:'Shelf',cabinet:'Cabinet',closet:'Closet',bin:'Bin',box:'Box',basket:'Basket'};
+const RN={bed:'Bedroom',office:'Office',closet:'Closet',front:'Front closet',laundry:'Laundry',mbath:'Master bathroom',gbath:'Guest bathroom',kitchen:'Kitchen',living:'Living room',other:'Other'};
+const KN={closet:'Closet',shelf:'Shelf',drawer:'Drawer',nightstand:'Nightstand',dresser:'Dresser',basket:'Basket',cabinet:'Cabinet',tub:'Tub',bin:'Bin',box:'Box'};
 const STAT={decide:'Decide later',donate:'Donate',toss:'Toss'};
 let D={names:['',''],spots:[],items:[],changed:null},spots=new Map(),q='',fromCache=false;
 const $=s=>document.querySelector(s);

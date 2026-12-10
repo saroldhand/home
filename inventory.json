@@ -1,9 +1,184 @@
 {
- "changed": null,
+ "changed": "2026-12-10T17:50:45.327417Z",
  "names": [
   "Harry",
   "Lindsay"
  ],
- "spots": [],
+ "spots": [
+  {
+   "id": "bed-closet",
+   "room": "bed",
+   "kind": "closet",
+   "label": "Bedroom closet",
+   "note": "Large closet"
+  },
+  {
+   "id": "bed-dresser",
+   "room": "bed",
+   "kind": "dresser",
+   "label": "Dresser shelves",
+   "note": "Shelving storage on the dresser"
+  },
+  {
+   "id": "bed-nightstand-left",
+   "room": "bed",
+   "kind": "nightstand",
+   "label": "Left nightstand",
+   "note": "Left side as you face the bed"
+  },
+  {
+   "id": "bed-nightstand-right",
+   "room": "bed",
+   "kind": "nightstand",
+   "label": "Right nightstand",
+   "note": "Right side as you face the bed"
+  },
+  {
+   "id": "closet-main",
+   "room": "closet",
+   "kind": "closet",
+   "label": "Closet",
+   "note": "Split into shelves once decided"
+  },
+  {
+   "id": "front-closet",
+   "room": "front",
+   "kind": "closet",
+   "label": "Front closet",
+   "note": "Split into shelves once decided"
+  },
+  {
+   "id": "gbath-drawer-1",
+   "room": "gbath",
+   "kind": "drawer",
+   "label": "Drawer 1"
+  },
+  {
+   "id": "gbath-drawer-2",
+   "room": "gbath",
+   "kind": "drawer",
+   "label": "Drawer 2"
+  },
+  {
+   "id": "gbath-drawer-3",
+   "room": "gbath",
+   "kind": "drawer",
+   "label": "Drawer 3"
+  },
+  {
+   "id": "gbath-sink",
+   "room": "gbath",
+   "kind": "cabinet",
+   "label": "Under sink"
+  },
+  {
+   "id": "laundry-main",
+   "room": "laundry",
+   "kind": "shelf",
+   "label": "Laundry storage",
+   "note": "Split into shelves once decided"
+  },
+  {
+   "id": "mbath-drawer-1",
+   "room": "mbath",
+   "kind": "drawer",
+   "label": "Drawer 1"
+  },
+  {
+   "id": "mbath-drawer-2",
+   "room": "mbath",
+   "kind": "drawer",
+   "label": "Drawer 2"
+  },
+  {
+   "id": "mbath-drawer-3",
+   "room": "mbath",
+   "kind": "drawer",
+   "label": "Drawer 3"
+  },
+  {
+   "id": "mbath-sink",
+   "room": "mbath",
+   "kind": "cabinet",
+   "label": "Under sink"
+  },
+  {
+   "id": "office-closet-mid",
+   "room": "office",
+   "kind": "shelf",
+   "label": "Closet mid shelf",
+   "note": "Short middle shelf in the office closet"
+  },
+  {
+   "id": "office-closet-upper",
+   "room": "office",
+   "kind": "shelf",
+   "label": "Closet upper shelf",
+   "note": "Long upper shelf in the office closet"
+  },
+  {
+   "id": "office-cubby-1",
+   "room": "office",
+   "kind": "basket",
+   "label": "Cubby 1",
+   "note": "Top row, left"
+  },
+  {
+   "id": "office-cubby-2",
+   "room": "office",
+   "kind": "basket",
+   "label": "Cubby 2",
+   "note": "Top row, middle"
+  },
+  {
+   "id": "office-cubby-3",
+   "room": "office",
+   "kind": "basket",
+   "label": "Cubby 3",
+   "note": "Top row, right"
+  },
+  {
+   "id": "office-cubby-4",
+   "room": "office",
+   "kind": "basket",
+   "label": "Cubby 4",
+   "note": "Middle row, left"
+  },
+  {
+   "id": "office-cubby-5",
+   "room": "office",
+   "kind": "basket",
+   "label": "Cubby 5",
+   "note": "Middle row, middle"
+  },
+  {
+   "id": "office-cubby-6",
+   "room": "office",
+   "kind": "basket",
+   "label": "Cubby 6",
+   "note": "Middle row, right"
+  },
+  {
+   "id": "office-cubby-7",
+   "room": "office",
+   "kind": "basket",
+   "label": "Cubby 7",
+   "note": "Bottom row, left"
+  },
+  {
+   "id": "office-cubby-8",
+   "room": "office",
+   "kind": "basket",
+   "label": "Cubby 8",
+   "note": "Bottom row, middle"
+  },
+  {
+   "id": "office-cubby-9",
+   "room": "office",
+   "kind": "basket",
+   "label": "Cubby 9",
+   "note": "Bottom row, right"
+  }
+ ],
  "items": []
 }
