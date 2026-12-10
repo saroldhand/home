@@ -1,5 +1,5 @@
 {
- "changed": "2026-12-10T17:50:45.327417Z",
+ "changed": "2026-12-10T18:07:07.682054Z",
  "names": [
   "Harry",
   "Lindsay"
@@ -9,29 +9,29 @@
    "id": "bed-closet",
    "room": "bed",
    "kind": "closet",
-   "label": "Bedroom closet",
-   "note": "Large closet"
+   "label": "Walk-in closet",
+   "note": "Clothes not tracked. Log what's on the top shelves, like vacuum bags and blankets"
   },
   {
    "id": "bed-dresser",
    "room": "bed",
    "kind": "dresser",
-   "label": "Dresser shelves",
-   "note": "Shelving storage on the dresser"
+   "label": "Dresser cabinet",
+   "note": "Shelves behind the door on the right. Drawers are clothes, not tracked"
   },
   {
    "id": "bed-nightstand-left",
    "room": "bed",
    "kind": "nightstand",
    "label": "Left nightstand",
-   "note": "Left side as you face the bed"
+   "note": "Left as you face the bed. Open shelf and 2 drawers"
   },
   {
    "id": "bed-nightstand-right",
    "room": "bed",
    "kind": "nightstand",
    "label": "Right nightstand",
-   "note": "Right side as you face the bed"
+   "note": "Right as you face the bed. Open shelf and 2 drawers"
   },
   {
    "id": "closet-main",
@@ -72,11 +72,18 @@
    "label": "Under sink"
   },
   {
+   "id": "laundry-basket",
+   "room": "laundry",
+   "kind": "basket",
+   "label": "Supplies basket",
+   "note": "Wicker basket: detergent, bleach, dryer sheets"
+  },
+  {
    "id": "laundry-main",
    "room": "laundry",
    "kind": "shelf",
-   "label": "Laundry storage",
-   "note": "Split into shelves once decided"
+   "label": "Top shelf",
+   "note": "Rarely used storage: large tubs and vacuum-sealed bags"
   },
   {
    "id": "mbath-drawer-1",
@@ -103,82 +110,142 @@
    "label": "Under sink"
   },
   {
+   "id": "office-closet-floor",
+   "room": "office",
+   "kind": "closet",
+   "label": "Closet floor",
+   "note": "Floor of the office closet. Hanging clothes not tracked"
+  },
+  {
    "id": "office-closet-mid",
    "room": "office",
    "kind": "shelf",
    "label": "Closet mid shelf",
-   "note": "Short middle shelf in the office closet"
+   "note": "Short shelf over the hanging rod, left side"
   },
   {
    "id": "office-closet-upper",
    "room": "office",
    "kind": "shelf",
    "label": "Closet upper shelf",
-   "note": "Long upper shelf in the office closet"
+   "note": "Long wire shelf across the top of the office closet"
   },
   {
    "id": "office-cubby-1",
    "room": "office",
    "kind": "basket",
    "label": "Cubby 1",
-   "note": "Top row, left"
+   "note": "Top row, left. Open shelf for now (books)"
   },
   {
    "id": "office-cubby-2",
    "room": "office",
    "kind": "basket",
    "label": "Cubby 2",
-   "note": "Top row, middle"
+   "note": "Top row, middle. Open shelf for now (books)"
   },
   {
    "id": "office-cubby-3",
    "room": "office",
    "kind": "basket",
    "label": "Cubby 3",
-   "note": "Top row, right"
+   "note": "Top row, right. Open shelf for now (tray of cables and chargers)"
   },
   {
    "id": "office-cubby-4",
    "room": "office",
    "kind": "basket",
    "label": "Cubby 4",
-   "note": "Middle row, left"
+   "note": "Middle row, left. Gray fabric bin"
   },
   {
    "id": "office-cubby-5",
    "room": "office",
    "kind": "basket",
    "label": "Cubby 5",
-   "note": "Middle row, middle"
+   "note": "Middle row, middle. Gray fabric bin"
   },
   {
    "id": "office-cubby-6",
    "room": "office",
    "kind": "basket",
    "label": "Cubby 6",
-   "note": "Middle row, right"
+   "note": "Middle row, right. Gray fabric bin"
   },
   {
    "id": "office-cubby-7",
    "room": "office",
    "kind": "basket",
    "label": "Cubby 7",
-   "note": "Bottom row, left"
+   "note": "Bottom row, left. Gray fabric bin"
   },
   {
    "id": "office-cubby-8",
    "room": "office",
    "kind": "basket",
    "label": "Cubby 8",
-   "note": "Bottom row, middle"
+   "note": "Bottom row, middle. Gray fabric bin"
   },
   {
    "id": "office-cubby-9",
    "room": "office",
    "kind": "basket",
    "label": "Cubby 9",
-   "note": "Bottom row, right"
+   "note": "Bottom row, right. Gray fabric bin"
   }
  ],
- "items": []
+ "items": [
+  {
+   "id": "lnd-bleach",
+   "name": "bleach",
+   "qty": 1,
+   "owner": 2,
+   "cat": "Cleaning",
+   "status": "keep",
+   "spot": "laundry-basket",
+   "since": "2026-12-10"
+  },
+  {
+   "id": "lnd-sheets",
+   "name": "dryer sheets",
+   "qty": 1,
+   "owner": 2,
+   "cat": "Cleaning",
+   "status": "keep",
+   "spot": "laundry-basket",
+   "since": "2026-12-10"
+  },
+  {
+   "id": "lnd-tide",
+   "name": "Tide liquid detergent",
+   "qty": 1,
+   "owner": 2,
+   "cat": "Cleaning",
+   "status": "keep",
+   "spot": "laundry-basket",
+   "since": "2026-12-10"
+  },
+  {
+   "id": "lnd-rags",
+   "name": "rags and old towels",
+   "qty": 1,
+   "owner": 2,
+   "cat": "Linens & towels",
+   "status": "keep",
+   "note": "Folded stack on the shelf",
+   "spot": "laundry-main",
+   "since": "2026-12-10"
+  },
+  {
+   "id": "off-charger",
+   "name": "power tool battery charger",
+   "qty": 1,
+   "owner": 0,
+   "cat": "Tools & hardware",
+   "status": "keep",
+   "note": "Orange charger",
+   "spot": "office-closet-mid",
+   "since": "2026-12-10"
+  }
+ ]
 }
