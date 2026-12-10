@@ -79,7 +79,7 @@ footer button,footer a{font:inherit;font-weight:600;color:light-dark(#c43f6a,#f0
 <script>
 {
 const EDIT='https://claude.ai/artifact/N9uM6Vsh4UUGodkNzgnozk';
-const ROOMS=[['bed','Master bedroom','#c43f6a'],['office','Office','#3c8560'],['closet','Closet','#7457c4'],['front','Front closet','#a8740a'],['laundry','Laundry','#2c77b8'],['mbath','Master bathroom','#c9573a'],['gbath','Guest bathroom','#13807c'],['kitchen','Kitchen','#c0392b'],['living','Living room','#9a5b2c'],['other','Other','#5b6270']];
+const ROOMS=[['bed','Master bedroom','#c43f6a'],['office','Office','#3c8560'],['front','Front closet','#a8740a'],['laundry','Laundry','#2c77b8'],['mbath','Master bathroom','#c9573a'],['gbath','Guest bathroom','#13807c'],['kitchen','Kitchen','#c0392b'],['living','Living room','#9a5b2c'],['other','Other','#5b6270']];
 const RN=Object.fromEntries(ROOMS.map(r=>[r[0],r[1]])),RC=Object.fromEntries(ROOMS.map(r=>[r[0],r[2]]));
 const KN={closet:'Closet',shelf:'Shelf',drawer:'Drawer',nightstand:'Nightstand',dresser:'Dresser',basket:'Basket',cabinet:'Cabinet',tub:'Tub',bin:'Bin',box:'Box'};
 const STAT={decide:'Decide later',donate:'Donate',toss:'Toss'};
@@ -135,9 +135,11 @@ async function load(){
  try{const r=await fetch('inventory.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;D=await r.json();fromCache=false;try{localStorage.setItem('home-inv',JSON.stringify(D))}catch(e){}}
  catch(e){try{const c=JSON.parse(localStorage.getItem('home-inv'));if(c){D=c;fromCache=true}}catch(x){}}
  D.spots=Array.isArray(D.spots)?D.spots:[];D.items=Array.isArray(D.items)?D.items:[];D.names=Array.isArray(D.names)?D.names:['',''];
- spots=new Map(D.spots.map(s=>[s.id,s]));render();
+ spots=new Map(D.spots.map(s=>[s.id,s]));
+ const have=new Set(D.spots.map(s=>s.room));$('#ribbon').innerHTML=ROOMS.filter(r=>have.has(r[0])).map(r=>`<i style="background:${r[2]}"></i>`).join('');
+ render();
 }
-$('#ribbon').innerHTML=ROOMS.slice(0,7).map(r=>`<i style="background:${r[2]}"></i>`).join('');
+
 $('#q').addEventListener('input',e=>{q=e.target.value;render()});
 $('#refresh').addEventListener('click',load);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;const el=document.getElementById('room-'+b.dataset.r);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})});

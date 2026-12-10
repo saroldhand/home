@@ -1,5 +1,5 @@
 {
- "changed": "2026-12-10T18:07:07.682054Z",
+ "changed": "2026-12-10T18:22:21.007917Z",
  "names": [
   "Harry",
   "Lindsay"
@@ -34,18 +34,18 @@
    "note": "Right as you face the bed. Open shelf and 2 drawers"
   },
   {
-   "id": "closet-main",
-   "room": "closet",
-   "kind": "closet",
-   "label": "Closet",
-   "note": "Split into shelves once decided"
-  },
-  {
    "id": "front-closet",
    "room": "front",
+   "kind": "shelf",
+   "label": "Shelf",
+   "note": "Wire shelf above the hanging rod"
+  },
+  {
+   "id": "front-floor",
+   "room": "front",
    "kind": "closet",
-   "label": "Front closet",
-   "note": "Split into shelves once decided"
+   "label": "Floor and rod",
+   "note": "Closet floor and the hanging rod under the shelf"
   },
   {
    "id": "gbath-drawer-1",
@@ -195,6 +195,27 @@
   }
  ],
  "items": [
+  {
+   "id": "frt-tote",
+   "name": "canvas tote bag",
+   "qty": 1,
+   "owner": 2,
+   "cat": "Clothing & accessories",
+   "status": "keep",
+   "note": "Rome print, hanging on the rod",
+   "spot": "front-floor",
+   "since": "2026-12-10"
+  },
+  {
+   "id": "frt-golf",
+   "name": "golf bag and clubs",
+   "qty": 1,
+   "owner": 0,
+   "cat": "Sports & outdoors",
+   "status": "keep",
+   "spot": "front-floor",
+   "since": "2026-12-10"
+  },
   {
    "id": "lnd-bleach",
    "name": "bleach",
