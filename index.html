@@ -4,8 +4,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Home</title>
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#efede8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#131416" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbf7f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18161b" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Home">
@@ -14,100 +14,120 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#efede8,#131416);--card:light-dark(#fff,#1c1e21);--ink:light-dark(#16181b,#eceae5);--mute:light-dark(#5f636a,#9da1a7);--line:light-dark(#dcd8cf,#2d3034);--acc:light-dark(#1f4fd8,#86a2ff);--tape:#141518;--warn:light-dark(#b4461b,#f29a6e)}
+/* Every room has its own colour: cards, labels and buttons take it on, so rooms read at a glance. */
+:root{color-scheme:light dark;--bg:light-dark(#fbf7f3,#18161b);--card:light-dark(#fff,#221f25);--ink:light-dark(#2a2430,#f1ece8);--mute:light-dark(#7a7180,#a79fac);--line:light-dark(#efe7e1,#34303a);--rc:#5b6270}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,-apple-system,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top) env(safe-area-inset-right) calc(28px + env(safe-area-inset-bottom)) env(safe-area-inset-left);-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,-apple-system,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top) env(safe-area-inset-right) calc(28px + env(safe-area-inset-bottom)) env(safe-area-inset-left);-webkit-tap-highlight-color:transparent}
 a{color:inherit}
+:focus-visible{outline:3px solid var(--rc);outline-offset:2px}
+.search input:focus,.search input:focus-visible{outline:3px solid light-dark(#f2b8cb,#8a3a57);outline-offset:0;border-color:transparent}
 .wrap{max-width:720px;margin:0 auto;padding:0 16px}
-header{padding:18px 0 4px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-h1{font:700 34px/1.05 'Barlow Condensed',sans-serif;margin:0}
-.stat{color:var(--mute);font-size:15px}
-.search{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;margin-top:calc(-1 * env(safe-area-inset-top));padding-top:calc(10px + env(safe-area-inset-top))}
-.search input{width:100%;font:inherit;font-size:18px;min-height:54px;border-radius:14px;border:1px solid var(--line);color:inherit;padding:8px 14px 8px 46px;background:var(--card) no-repeat 15px center/20px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5 21 21'/%3E%3C/svg%3E")}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.tape{display:inline-block;background:var(--tape);color:#f4f3ef;font:700 19px/1.1 'Barlow Condensed',sans-serif;padding:6px 12px 7px;border-radius:4px;text-shadow:0 1px 0 rgba(255,255,255,.18);max-width:100%;overflow-wrap:anywhere}
-.sec{margin:22px 0 8px;font:700 22px/1.1 'Barlow Condensed',sans-serif}
+.ribbon{display:flex;height:6px;border-radius:99px;overflow:hidden;margin:16px 0 0}
+.ribbon i{flex:1}
+header{padding:16px 0 2px}
+h1{font:700 34px/1.05 Outfit,sans-serif;margin:0;letter-spacing:-.01em}
+.stat{color:var(--mute);font-size:15px;margin:4px 0 0}
+.search{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 8px;margin-top:calc(-1 * env(safe-area-inset-top));padding-top:calc(12px + env(safe-area-inset-top))}
+.search input{width:100%;font:inherit;font-size:17px;min-height:54px;border-radius:18px;border:1px solid var(--line);color:inherit;padding:8px 14px 8px 48px;box-shadow:0 6px 20px -12px light-dark(rgba(80,40,60,.35),rgba(0,0,0,.6));background:var(--card) no-repeat 16px center/20px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b08ca0' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5 21 21'/%3E%3C/svg%3E")}
+.rooms{display:flex;gap:8px;overflow-x:auto;padding:6px 0 4px;scrollbar-width:none}.rooms::-webkit-scrollbar{display:none}
+.rooms button{flex:none;display:flex;align-items:center;gap:7px;min-height:40px;border-radius:99px;padding:0 14px 0 10px;font:500 15px Outfit,sans-serif;color:var(--ink);background:color-mix(in srgb,var(--rc) 12%,var(--card));border:1px solid color-mix(in srgb,var(--rc) 28%,transparent);cursor:pointer}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--rc);flex:none}
+.sec{display:flex;align-items:center;gap:10px;margin:26px 0 10px;font:700 21px/1.1 Outfit,sans-serif;scroll-margin-top:84px}
+.sec .dot{width:12px;height:12px}
+.sec small{font:500 14px Outfit,sans-serif;color:var(--mute);margin-left:auto}
+.sub{margin:14px 0 6px;font-size:14px;color:var(--mute);font-weight:500}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .grid.g3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.sub{margin:14px 0 6px;font-size:14px;color:var(--mute);font-weight:600}
-.rooms{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}.rooms::-webkit-scrollbar{display:none}
-.rooms button{flex:none;min-height:38px;border-radius:99px;padding:0 14px;font:500 15px Barlow,system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line)}
-h2[id^=room-]{scroll-margin-top:130px}
-.bin{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;box-shadow:0 2px 0 var(--line);min-height:84px}
-.bin .tape{font-size:17px}.bin p{margin:auto 0 0;font-size:14px;color:var(--mute)}.bin.full p{color:var(--ink)}
-.g3 .bin{padding:10px;min-height:76px}.g3 .tape{font-size:15px;padding:5px 8px 6px}
-.list{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.row{display:block;padding:11px 14px;border-top:1px solid var(--line);text-decoration:none}
-.row:first-child{border-top:0}.row b{font-weight:600}
+.tape{display:inline-block;background:var(--rc);color:#fff;font:600 16px/1.15 Outfit,sans-serif;padding:6px 11px 7px;border-radius:8px;max-width:100%;overflow-wrap:anywhere;box-shadow:inset 0 -2px 0 rgba(0,0,0,.12)}
+.bin{display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-decoration:none;background:color-mix(in srgb,var(--rc) 9%,var(--card));border:1px solid color-mix(in srgb,var(--rc) 22%,transparent);border-radius:16px;padding:12px;min-height:88px;transition:transform .12s}
+.bin:active{transform:scale(.97)}
+.bin p{margin:auto 0 0;font-size:14px;font-weight:600;color:color-mix(in srgb,var(--rc) 75%,var(--ink))}
+.bin.empty-bin{background:var(--card);border-style:dashed}
+.bin.empty-bin .tape{background:color-mix(in srgb,var(--rc) 70%,var(--card))}
+.bin.empty-bin p{font-weight:400;color:var(--mute)}
+.g3 .bin{padding:10px;min-height:78px}.g3 .tape{font-size:14px;padding:5px 8px 6px}
+.list{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.row{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-top:1px solid var(--line);text-decoration:none}
+.row:first-child{border-top:0}
+.row .dot{margin-top:7px}
+.row b{font-weight:600}
 .sm{font-size:14px}.mute{color:var(--mute)}
-.chip{display:inline-block;font-size:13px;padding:0 8px;border-radius:99px;border:1px solid var(--line);white-space:nowrap;margin-left:4px}
-.chip.decide{border-color:var(--acc);color:var(--acc)}.chip.donate,.chip.toss{border-color:var(--warn);color:var(--warn)}
-.empty{padding:22px 14px;text-align:center;color:var(--mute)}
-.btn{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;background:var(--acc);color:light-dark(#fff,#0d1220);font-weight:600;text-decoration:none;margin:16px 0 0;border:0;width:100%;font-size:16px;font-family:inherit}
+.chip{display:inline-block;font-size:12.5px;font-weight:500;padding:1px 9px;border-radius:99px;white-space:nowrap;margin-left:4px;vertical-align:1px;background:color-mix(in srgb,var(--oc,#888) 15%,var(--card));color:color-mix(in srgb,var(--oc,#888) 80%,var(--ink))}
+.chip.st{--oc:#c9573a}.chip.st.decide{--oc:#7457c4}
+.empty{padding:24px 14px;text-align:center;color:var(--mute)}
+.btn{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:14px;background:var(--rc);color:#fff;font-weight:600;text-decoration:none;margin:16px 0 0;font-size:16px}
 .btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
-.back{display:inline-block;padding:14px 0 4px;text-decoration:none;color:var(--acc);font-weight:600}
-footer{margin:28px 0 0;text-align:center;font-size:14px;color:var(--mute)}
-footer button{font:inherit;color:var(--acc);background:none;border:0;padding:8px;cursor:pointer;font-weight:600}
+.hero{margin:0 -16px;padding:6px 16px 20px;background:color-mix(in srgb,var(--rc) 13%,var(--bg));border-bottom:1px solid color-mix(in srgb,var(--rc) 20%,transparent)}
+.back{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:color-mix(in srgb,var(--rc) 85%,var(--ink));font-weight:600}
+.hero .tape{font-size:28px;padding:8px 14px 10px;border-radius:10px;margin-top:4px}
+.hero p{margin:10px 0 0;color:var(--mute)}
+footer{margin:30px 0 0;text-align:center;font-size:14px;color:var(--mute)}
+footer button,footer a{font:inherit;font-weight:600;color:light-dark(#c43f6a,#f08aa9);background:none;border:0;padding:8px;cursor:pointer;text-decoration:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <div class="wrap">
-<header><h1>Home</h1><span class="stat" id="stat">Loading…</span></header>
+<div class="ribbon" id="ribbon" aria-hidden="true"></div>
+<header><h1>Home</h1><p class="stat" id="stat">Loading…</p></header>
 <div class="search" id="srch"><input id="q" type="search" placeholder="Search everything you own" autocomplete="off" aria-label="Search"></div>
 <main id="app"><div class="empty">Loading…</div></main>
-<footer><span id="when"></span><br><button id="refresh">Refresh</button> · <a href="https://claude.ai/artifact/N9uM6Vsh4UUGodkNzgnozk" style="color:var(--acc);font-weight:600;text-decoration:none">Edit in Claude</a></footer>
+<footer><span id="when"></span><br><button id="refresh">Refresh</button> · <a href="https://claude.ai/artifact/N9uM6Vsh4UUGodkNzgnozk">Edit in Claude</a></footer>
 </div>
 <script>
 {
 const EDIT='https://claude.ai/artifact/N9uM6Vsh4UUGodkNzgnozk';
-const RN={bed:'Master bedroom',office:'Office',closet:'Closet',front:'Front closet',laundry:'Laundry',mbath:'Master bathroom',gbath:'Guest bathroom',kitchen:'Kitchen',living:'Living room',other:'Other'};
+const ROOMS=[['bed','Master bedroom','#c43f6a'],['office','Office','#3c8560'],['closet','Closet','#7457c4'],['front','Front closet','#a8740a'],['laundry','Laundry','#2c77b8'],['mbath','Master bathroom','#c9573a'],['gbath','Guest bathroom','#13807c'],['kitchen','Kitchen','#c0392b'],['living','Living room','#9a5b2c'],['other','Other','#5b6270']];
+const RN=Object.fromEntries(ROOMS.map(r=>[r[0],r[1]])),RC=Object.fromEntries(ROOMS.map(r=>[r[0],r[2]]));
 const KN={closet:'Closet',shelf:'Shelf',drawer:'Drawer',nightstand:'Nightstand',dresser:'Dresser',basket:'Basket',cabinet:'Cabinet',tub:'Tub',bin:'Bin',box:'Box'};
 const STAT={decide:'Decide later',donate:'Donate',toss:'Toss'};
+const OC=['#2c77b8','#c43f6a','#3c8560'];
 let D={names:['',''],spots:[],items:[],changed:null},spots=new Map(),q='',fromCache=false;
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nat=(a,b)=>a.localeCompare(b,undefined,{numeric:true,sensitivity:'base'});
+const rc=r=>`--rc:${RC[r]||RC.other}`;
 const label=s=>s?(s.label||KN[s.kind]||'Spot'):'Not placed';
 const where=s=>s?`${RN[s.room]||'Other'} · ${label(s)}`:'Not placed';
 const owner=o=>o===2?'Shared':(D.names[o]||'');
-const inSpot=id=>D.items.filter(i=>i.spot===id).sort((a,b)=>a.name.localeCompare(b.name));
-const chips=i=>`<span class="chip">${esc(owner(i.owner))}</span>${STAT[i.status]?`<span class="chip ${esc(i.status)}">${esc(STAT[i.status])}</span>`:''}`;
-const itemRow=(i,showWhere)=>`<a class="row" href="#spot-${esc(i.spot)}"><b>${esc(i.name)}</b>${i.qty>1?` <span class="mute">×${esc(i.qty)}</span>`:''}${chips(i)}${showWhere?`<br><span class="sm mute">${esc(where(spots.get(i.spot)))}</span>`:''}${i.note?`<br><span class="sm mute">${esc(i.note)}</span>`:''}</a>`;
-const bin=(s,showRoom)=>{const n=inSpot(s.id).length;return `<a class="bin${n?' full':''}" href="#spot-${esc(s.id)}"><span class="tape">${esc(label(s))}</span><p>${showRoom?esc(RN[s.room]||'')+' · ':''}${n?n+' item'+(n===1?'':'s'):'Empty'}</p></a>`};
+const inSpot=id=>D.items.filter(i=>i.spot===id).sort((a,b)=>nat(a.name,b.name));
+const chips=i=>`<span class="chip" style="--oc:${OC[i.owner]||OC[2]}">${esc(owner(i.owner))}</span>${STAT[i.status]?`<span class="chip st ${esc(i.status)}">${esc(STAT[i.status])}</span>`:''}`;
+function itemRow(i,showWhere){const s=spots.get(i.spot);return `<a class="row" href="#spot-${esc(i.spot)}" style="${rc(s&&s.room)}"><span class="dot"></span><span><b>${esc(i.name)}</b>${i.qty>1?` <span class="mute">×${esc(i.qty)}</span>`:''}${chips(i)}${showWhere?`<br><span class="sm mute">${esc(where(s))}</span>`:''}${i.note?`<br><span class="sm mute">${esc(i.note)}</span>`:''}</span></a>`}
+function bin(s,showRoom){const n=inSpot(s.id).length;return `<a class="bin${n?'':' empty-bin'}" href="#spot-${esc(s.id)}" style="${rc(s.room)}"><span class="tape">${esc(label(s))}</span><p>${showRoom?esc(RN[s.room]||'')+' · ':''}${n?n+' item'+(n===1?'':'s'):'Empty'}</p></a>`}
 function ago(iso){if(!iso)return'';const m=Math.round((Date.now()-new Date(iso))/6e4);if(m<1)return'just now';if(m<60)return m+' min ago';const h=Math.round(m/60);if(h<24)return h+' hr ago';const d=Math.round(h/24);return d+' day'+(d===1?'':'s')+' ago'}
 
 function home(){
  const t=q.trim().toLowerCase();
  if(t){
-  const its=D.items.filter(i=>(i.name+' '+(i.cat||'')+' '+(i.note||'')).toLowerCase().includes(t)).sort((a,b)=>a.name.localeCompare(b.name));
+  const its=D.items.filter(i=>(i.name+' '+(i.cat||'')+' '+(i.note||'')).toLowerCase().includes(t)).sort((a,b)=>nat(a.name,b.name));
   const sps=D.spots.filter(s=>(label(s)+' '+(RN[s.room]||'')+' '+(s.note||'')).toLowerCase().includes(t));
   let h='';
   if(its.length)h+=`<h2 class="sec">${its.length} match${its.length>1?'es':''}</h2><div class="list">${its.map(i=>itemRow(i,true)).join('')}</div>`;
   if(sps.length)h+=`<h2 class="sec">Spots</h2><div class="grid">${sps.map(s=>bin(s,true)).join('')}</div>`;
-  return h||`<div class="empty">Nothing called “${esc(q.trim())}” in the inventory.</div><a class="btn ghost" href="${EDIT}">Add it in Claude</a>`;
+  return h||`<div class="empty">Nothing called “${esc(q.trim())}” yet.</div><a class="btn ghost" href="${EDIT}">Add it in Claude</a>`;
  }
- if(!D.spots.length)return `<div class="empty">No storage spots yet. Spots added in Claude show up here after the next sync.</div><a class="btn" href="${EDIT}">Open the editor in Claude</a>`;
+ if(!D.spots.length)return `<div class="empty">No storage spots yet. Spots added in Claude show up here after the next sync.</div><a class="btn" style="--rc:#c43f6a" href="${EDIT}">Open the editor in Claude</a>`;
  const by={};for(const s of D.spots)(by[s.room]??=[]).push(s);
- const rooms=Object.keys(RN).filter(r=>by[r]);
- return (rooms.length>1?`<div class="rooms">${rooms.map(r=>`<button data-r="${esc(r)}">${esc(RN[r])}</button>`).join('')}</div>`:'')+rooms.map(r=>{
+ const rooms=ROOMS.map(r=>r[0]).filter(r=>by[r]);
+ return (rooms.length>1?`<div class="rooms">${rooms.map(r=>`<button data-r="${esc(r)}" style="${rc(r)}"><span class="dot"></span>${esc(RN[r])}</button>`).join('')}</div>`:'')+rooms.map(r=>{
   const all=by[r].sort((a,b)=>nat(label(a),label(b))),cub=all.filter(s=>/^cubby \d+$/i.test(label(s))),rest=all.filter(s=>!cub.includes(s));
-  return `<h2 class="sec" id="room-${esc(r)}">${esc(RN[r])}</h2>${rest.length?`<div class="grid">${rest.map(s=>bin(s)).join('')}</div>`:''}${cub.length?`<p class="sub">Cubbies</p><div class="grid g3">${cub.map(s=>bin(s)).join('')}</div>`:''}`}).join('');
+  const n=all.reduce((k,s)=>k+inSpot(s.id).length,0);
+  return `<h2 class="sec" id="room-${esc(r)}" style="${rc(r)}"><span class="dot"></span>${esc(RN[r])}<small>${n} item${n===1?'':'s'}</small></h2>${rest.length?`<div class="grid">${rest.map(s=>bin(s)).join('')}</div>`:''}${cub.length?`<p class="sub">Cubbies</p><div class="grid g3">${cub.map(s=>bin(s)).join('')}</div>`:''}`}).join('');
 }
 function spot(id){
  const s=spots.get(id);
- if(!s)return `<a class="back" href="#">‹ All spots</a><h2 class="sec">This tag isn't set up yet</h2><p class="mute">Tag “${esc(id)}” isn't linked to a spot. Set it up in Claude and it will show here after the next sync.</p><a class="btn" href="${EDIT}#spot-${esc(id)}">Set it up in Claude</a>`;
+ if(!s)return `<div class="hero" style="--rc:#c43f6a"><a class="back" href="#">‹ All spots</a><h2 class="sec" style="margin-top:6px">This tag isn't set up yet</h2><p>Tag “${esc(id)}” isn't linked to a spot. Set it up in Claude and it will show here after the next sync.</p></div><a class="btn" style="--rc:#c43f6a" href="${EDIT}#spot-${esc(id)}">Set it up in Claude</a>`;
  const its=inSpot(id);
- return `<a class="back" href="#">‹ ${esc(RN[s.room]||'All spots')}</a><div style="margin-top:8px"><span class="tape" style="font-size:30px">${esc(label(s))}</span><p class="mute" style="margin:8px 0 0">${esc(KN[s.kind]||'')} · ${its.length} item${its.length===1?'':'s'}${s.note?' · '+esc(s.note):''}</p></div>
-<div style="margin-top:14px">${its.length?`<div class="list">${its.map(i=>itemRow(i,false)).join('')}</div>`:'<div class="empty">Nothing recorded in here yet.</div>'}</div>
-<a class="btn" href="${EDIT}#spot-${esc(id)}">Edit this spot in Claude</a>`;
+ return `<div class="hero" style="${rc(s.room)}"><a class="back" href="#">‹ ${esc(RN[s.room]||'All spots')}</a><br><span class="tape">${esc(label(s))}</span><p>${esc(KN[s.kind]||'')} · ${its.length} item${its.length===1?'':'s'}${s.note?' · '+esc(s.note):''}</p></div>
+<div style="margin-top:16px">${its.length?`<div class="list">${its.map(i=>itemRow(i,false)).join('')}</div>`:'<div class="empty">Nothing recorded in here yet.</div>'}</div>
+<a class="btn" style="${rc(s.room)}" href="${EDIT}#spot-${esc(id)}">Edit this spot in Claude</a>`;
 }
 function render(){
  const h=decodeURIComponent(location.hash.slice(1)),isSpot=h.startsWith('spot-');
- $('#srch').hidden=isSpot;document.querySelector('header').hidden=isSpot;
- $('#stat').textContent=`${D.items.length} item${D.items.length===1?'':'s'} · ${D.spots.length} spot${D.spots.length===1?'':'s'}`;
+ $('#srch').hidden=isSpot;$('header').hidden=isSpot;$('#ribbon').hidden=isSpot;
+ $('#stat').textContent=`${D.items.length} item${D.items.length===1?'':'s'} in ${D.spots.length} spot${D.spots.length===1?'':'s'}`;
  $('#app').innerHTML=isSpot?spot(h.slice(5).replace(/[^a-zA-Z0-9-]/g,'')):home();
  $('#when').textContent=(D.changed?'Last change '+ago(D.changed):'No changes synced yet')+(fromCache?' · offline copy':'');
 }
@@ -117,6 +137,7 @@ async function load(){
  D.spots=Array.isArray(D.spots)?D.spots:[];D.items=Array.isArray(D.items)?D.items:[];D.names=Array.isArray(D.names)?D.names:['',''];
  spots=new Map(D.spots.map(s=>[s.id,s]));render();
 }
+$('#ribbon').innerHTML=ROOMS.slice(0,7).map(r=>`<i style="background:${r[2]}"></i>`).join('');
 $('#q').addEventListener('input',e=>{q=e.target.value;render()});
 $('#refresh').addEventListener('click',load);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;const el=document.getElementById('room-'+b.dataset.r);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})});
