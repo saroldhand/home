@@ -18,6 +18,7 @@
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#efede8,#131416);--card:light-dark(#fff,#1c1e21);--ink:light-dark(#16181b,#eceae5);--mute:light-dark(#5f636a,#9da1a7);--line:light-dark(#dcd8cf,#2d3034);--acc:light-dark(#1f4fd8,#86a2ff);--tape:#141518;--warn:light-dark(#b4461b,#f29a6e)}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,-apple-system,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top) env(safe-area-inset-right) calc(28px + env(safe-area-inset-bottom)) env(safe-area-inset-left);-webkit-tap-highlight-color:transparent}
 a{color:inherit}
@@ -30,9 +31,15 @@ h1{font:700 34px/1.05 'Barlow Condensed',sans-serif;margin:0}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .tape{display:inline-block;background:var(--tape);color:#f4f3ef;font:700 19px/1.1 'Barlow Condensed',sans-serif;padding:6px 12px 7px;border-radius:4px;text-shadow:0 1px 0 rgba(255,255,255,.18);max-width:100%;overflow-wrap:anywhere}
 .sec{margin:22px 0 8px;font:700 22px/1.1 'Barlow Condensed',sans-serif}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:12px}
-.bin{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 3px 0 var(--line)}
-.bin p{margin:10px 0 0;font-size:14px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.grid.g3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sub{margin:14px 0 6px;font-size:14px;color:var(--mute);font-weight:600}
+.rooms{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}.rooms::-webkit-scrollbar{display:none}
+.rooms button{flex:none;min-height:38px;border-radius:99px;padding:0 14px;font:500 15px Barlow,system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line)}
+h2[id^=room-]{scroll-margin-top:130px}
+.bin{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;box-shadow:0 2px 0 var(--line);min-height:84px}
+.bin .tape{font-size:17px}.bin p{margin:auto 0 0;font-size:14px;color:var(--mute)}.bin.full p{color:var(--ink)}
+.g3 .bin{padding:10px;min-height:76px}.g3 .tape{font-size:15px;padding:5px 8px 6px}
 .list{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .row{display:block;padding:11px 14px;border-top:1px solid var(--line);text-decoration:none}
 .row:first-child{border-top:0}.row b{font-weight:600}
@@ -49,7 +56,7 @@ footer button{font:inherit;color:var(--acc);background:none;border:0;padding:8px
 </style></head><body>
 <div class="wrap">
 <header><h1>Home</h1><span class="stat" id="stat">Loading…</span></header>
-<div class="search" id="srch"><input id="q" type="search" placeholder="Find: gauze, HDMI cable, notebooks…" autocomplete="off" aria-label="Search"></div>
+<div class="search" id="srch"><input id="q" type="search" placeholder="Search everything you own" autocomplete="off" aria-label="Search"></div>
 <main id="app"><div class="empty">Loading…</div></main>
 <footer><span id="when"></span><br><button id="refresh">Refresh</button> · <a href="https://claude.ai/artifact/N9uM6Vsh4UUGodkNzgnozk" style="color:var(--acc);font-weight:600;text-decoration:none">Edit in Claude</a></footer>
 </div>
@@ -62,13 +69,14 @@ const STAT={decide:'Decide later',donate:'Donate',toss:'Toss'};
 let D={names:['',''],spots:[],items:[],changed:null},spots=new Map(),q='',fromCache=false;
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nat=(a,b)=>a.localeCompare(b,undefined,{numeric:true,sensitivity:'base'});
 const label=s=>s?(s.label||KN[s.kind]||'Spot'):'Not placed';
 const where=s=>s?`${RN[s.room]||'Other'} · ${label(s)}`:'Not placed';
 const owner=o=>o===2?'Shared':(D.names[o]||'');
 const inSpot=id=>D.items.filter(i=>i.spot===id).sort((a,b)=>a.name.localeCompare(b.name));
 const chips=i=>`<span class="chip">${esc(owner(i.owner))}</span>${STAT[i.status]?`<span class="chip ${esc(i.status)}">${esc(STAT[i.status])}</span>`:''}`;
 const itemRow=(i,showWhere)=>`<a class="row" href="#spot-${esc(i.spot)}"><b>${esc(i.name)}</b>${i.qty>1?` <span class="mute">×${esc(i.qty)}</span>`:''}${chips(i)}${showWhere?`<br><span class="sm mute">${esc(where(spots.get(i.spot)))}</span>`:''}${i.note?`<br><span class="sm mute">${esc(i.note)}</span>`:''}</a>`;
-const bin=s=>{const n=inSpot(s.id).length;return `<a class="bin" href="#spot-${esc(s.id)}"><span class="tape">${esc(label(s))}</span><p>${esc(KN[s.kind]||'')} · ${n} item${n===1?'':'s'}</p></a>`};
+const bin=(s,showRoom)=>{const n=inSpot(s.id).length;return `<a class="bin${n?' full':''}" href="#spot-${esc(s.id)}"><span class="tape">${esc(label(s))}</span><p>${showRoom?esc(RN[s.room]||'')+' · ':''}${n?n+' item'+(n===1?'':'s'):'Empty'}</p></a>`};
 function ago(iso){if(!iso)return'';const m=Math.round((Date.now()-new Date(iso))/6e4);if(m<1)return'just now';if(m<60)return m+' min ago';const h=Math.round(m/60);if(h<24)return h+' hr ago';const d=Math.round(h/24);return d+' day'+(d===1?'':'s')+' ago'}
 
 function home(){
@@ -78,24 +86,27 @@ function home(){
   const sps=D.spots.filter(s=>(label(s)+' '+(RN[s.room]||'')+' '+(s.note||'')).toLowerCase().includes(t));
   let h='';
   if(its.length)h+=`<h2 class="sec">${its.length} match${its.length>1?'es':''}</h2><div class="list">${its.map(i=>itemRow(i,true)).join('')}</div>`;
-  if(sps.length)h+=`<h2 class="sec">Spots</h2><div class="grid">${sps.map(bin).join('')}</div>`;
+  if(sps.length)h+=`<h2 class="sec">Spots</h2><div class="grid">${sps.map(s=>bin(s,true)).join('')}</div>`;
   return h||`<div class="empty">Nothing called “${esc(q.trim())}” in the inventory.</div><a class="btn ghost" href="${EDIT}">Add it in Claude</a>`;
  }
  if(!D.spots.length)return `<div class="empty">No storage spots yet. Spots added in Claude show up here after the next sync.</div><a class="btn" href="${EDIT}">Open the editor in Claude</a>`;
  const by={};for(const s of D.spots)(by[s.room]??=[]).push(s);
- return Object.keys(RN).filter(r=>by[r]).map(r=>`<h2 class="sec">${esc(RN[r])}</h2><div class="grid">${by[r].sort((a,b)=>label(a).localeCompare(label(b))).map(bin).join('')}</div>`).join('');
+ const rooms=Object.keys(RN).filter(r=>by[r]);
+ return (rooms.length>1?`<div class="rooms">${rooms.map(r=>`<button data-r="${esc(r)}">${esc(RN[r])}</button>`).join('')}</div>`:'')+rooms.map(r=>{
+  const all=by[r].sort((a,b)=>nat(label(a),label(b))),cub=all.filter(s=>/^cubby \d+$/i.test(label(s))),rest=all.filter(s=>!cub.includes(s));
+  return `<h2 class="sec" id="room-${esc(r)}">${esc(RN[r])}</h2>${rest.length?`<div class="grid">${rest.map(s=>bin(s)).join('')}</div>`:''}${cub.length?`<p class="sub">Cubbies</p><div class="grid g3">${cub.map(s=>bin(s)).join('')}</div>`:''}`}).join('');
 }
 function spot(id){
  const s=spots.get(id);
  if(!s)return `<a class="back" href="#">‹ All spots</a><h2 class="sec">This tag isn't set up yet</h2><p class="mute">Tag “${esc(id)}” isn't linked to a spot. Set it up in Claude and it will show here after the next sync.</p><a class="btn" href="${EDIT}#spot-${esc(id)}">Set it up in Claude</a>`;
  const its=inSpot(id);
- return `<a class="back" href="#">‹ All spots</a><div style="margin-top:8px"><span class="tape" style="font-size:30px">${esc(label(s))}</span><p class="mute" style="margin:8px 0 0">${esc(RN[s.room]||'Other')} · ${esc(KN[s.kind]||'')} · ${its.length} item${its.length===1?'':'s'}${s.note?' · '+esc(s.note):''}</p></div>
+ return `<a class="back" href="#">‹ ${esc(RN[s.room]||'All spots')}</a><div style="margin-top:8px"><span class="tape" style="font-size:30px">${esc(label(s))}</span><p class="mute" style="margin:8px 0 0">${esc(KN[s.kind]||'')} · ${its.length} item${its.length===1?'':'s'}${s.note?' · '+esc(s.note):''}</p></div>
 <div style="margin-top:14px">${its.length?`<div class="list">${its.map(i=>itemRow(i,false)).join('')}</div>`:'<div class="empty">Nothing recorded in here yet.</div>'}</div>
 <a class="btn" href="${EDIT}#spot-${esc(id)}">Edit this spot in Claude</a>`;
 }
 function render(){
  const h=decodeURIComponent(location.hash.slice(1)),isSpot=h.startsWith('spot-');
- $('#srch').hidden=isSpot;
+ $('#srch').hidden=isSpot;document.querySelector('header').hidden=isSpot;
  $('#stat').textContent=`${D.items.length} item${D.items.length===1?'':'s'} · ${D.spots.length} spot${D.spots.length===1?'':'s'}`;
  $('#app').innerHTML=isSpot?spot(h.slice(5).replace(/[^a-zA-Z0-9-]/g,'')):home();
  $('#when').textContent=(D.changed?'Last change '+ago(D.changed):'No changes synced yet')+(fromCache?' · offline copy':'');
@@ -108,6 +119,7 @@ async function load(){
 }
 $('#q').addEventListener('input',e=>{q=e.target.value;render()});
 $('#refresh').addEventListener('click',load);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;const el=document.getElementById('room-'+b.dataset.r);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})});
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')load()});
 load();
