@@ -1,10 +1,17 @@
 {
- "changed": "2026-12-10T20:39:12.083424Z",
+ "changed": "2026-12-29T15:37:20.915647Z",
  "names": [
   "Harry",
   "Lindsay"
  ],
  "spots": [
+  {
+   "id": "bag-athletic",
+   "room": "tubs",
+   "kind": "bag",
+   "label": "Athletic gear bag",
+   "note": "Black bag for sports and outdoor gear. Home not picked yet"
+  },
   {
    "id": "bed-closet",
    "room": "bed",
@@ -230,6 +237,94 @@
   }
  ],
  "items": [
+  {
+   "id": "ath-strap",
+   "name": "deadlift straps",
+   "qty": 1,
+   "owner": 0,
+   "cat": "Sports & outdoors",
+   "status": "keep",
+   "note": "Lifting straps, black with padded wrist sections",
+   "spot": "bag-athletic",
+   "since": "2026-12-29"
+  },
+  {
+   "id": "ath-disc",
+   "name": "disc golf disc",
+   "qty": 1,
+   "owner": 0,
+   "cat": "Sports & outdoors",
+   "status": "keep",
+   "note": "Blue Innova",
+   "spot": "bag-athletic",
+   "since": "2026-12-29"
+  },
+  {
+   "id": "ath-fishing-pack",
+   "name": "fishing backpack",
+   "qty": 1,
+   "owner": 0,
+   "cat": "Sports & outdoors",
+   "status": "keep",
+   "note": "Small olive green pack",
+   "spot": "bag-athletic",
+   "since": "2026-12-29"
+  },
+  {
+   "id": "ath-hydration",
+   "name": "hydration backpack",
+   "qty": 1,
+   "owner": 0,
+   "cat": "Sports & outdoors",
+   "status": "keep",
+   "note": "Black, with blue water bladder and drinking tube",
+   "spot": "bag-athletic",
+   "since": "2026-12-29"
+  },
+  {
+   "id": "ath-pb-balls",
+   "name": "pickleball balls",
+   "qty": 5,
+   "owner": 0,
+   "cat": "Sports & outdoors",
+   "status": "keep",
+   "note": "In the black mesh drawstring bag",
+   "spot": "bag-athletic",
+   "since": "2026-12-29"
+  },
+  {
+   "id": "ath-pb-paddles",
+   "name": "pickleball paddles",
+   "qty": 2,
+   "owner": 0,
+   "cat": "Sports & outdoors",
+   "status": "keep",
+   "note": "In the black mesh drawstring bag",
+   "spot": "bag-athletic",
+   "since": "2026-12-29"
+  },
+  {
+   "id": "ath-rope",
+   "name": "rope",
+   "qty": 1,
+   "owner": 0,
+   "cat": "Sports & outdoors",
+   "status": "keep",
+   "note": "Lime green coil with black flecks",
+   "spot": "bag-athletic",
+   "since": "2026-12-29"
+  },
+  {
+   "id": "ath-sleeping-bag",
+   "name": "sleeping bag",
+   "qty": 1,
+   "owner": 0,
+   "cat": "Sports & outdoors",
+   "status": "keep",
+   "note": "Grey, Wildroots brand",
+   "spot": "bag-athletic",
+   "since": "2026-12-29"
+  },
   {
    "id": "frt-tote",
    "name": "canvas tote bag",
