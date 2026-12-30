@@ -1,5 +1,5 @@
 {
- "changed": "2026-12-29T15:37:20.915647Z",
+ "changed": "2026-12-30T20:31:16.524318Z",
  "names": [
   "Harry",
   "Lindsay"
@@ -53,6 +53,13 @@
    "kind": "bin",
    "label": "Clear bin 2",
    "note": "Sterilite 15 qt latch bin. Home not picked yet"
+  },
+  {
+   "id": "box-cords",
+   "room": "tubs",
+   "kind": "box",
+   "label": "Cords & cables",
+   "note": "Cords, cables, batteries and bulbs kept together. Home not picked yet"
   },
   {
    "id": "front-closet",
@@ -324,6 +331,171 @@
    "note": "Grey, Wildroots brand",
    "spot": "bag-athletic",
    "since": "2026-12-29"
+  },
+  {
+   "id": "crd-strip-beige",
+   "name": "6-outlet power strip",
+   "qty": 1,
+   "owner": 2,
+   "cat": "Electronics & cables",
+   "status": "keep",
+   "note": "Beige, red switch",
+   "spot": "box-cords",
+   "since": "2026-12-30"
+  },
+  {
+   "id": "crd-batteries",
+   "name": "9V batteries",
+   "qty": 1,
+   "owner": 2,
+   "cat": "Batteries & bulbs",
+   "status": "keep",
+   "note": "Duracell, 1 pack",
+   "spot": "box-cords",
+   "since": "2026-12-30"
+  },
+  {
+   "id": "crd-audio",
+   "name": "audio cable",
+   "qty": 1,
+   "owner": 2,
+   "cat": "Electronics & cables",
+   "status": "keep",
+   "note": "Black, 3.5 mm, sealed in its bag",
+   "spot": "box-cords",
+   "since": "2026-12-30"
+  },
+  {
+   "id": "crd-power-black",
+   "name": "black power cord",
+   "qty": 1,
+   "owner": 2,
+   "cat": "Electronics & cables",
+   "status": "keep",
+   "note": "Monitor or PC type",
+   "spot": "box-cords",
+   "since": "2026-12-30"
+  },
+  {
+   "id": "crd-eth-blue",
+   "name": "ethernet cable",
+   "qty": 1,
+   "owner": 2,
+   "cat": "Electronics & cables",
+   "status": "keep",
+   "note": "Blue",
+   "spot": "box-cords",
+   "since": "2026-12-30"
+  },
+  {
+   "id": "crd-eth-gray",
+   "name": "ethernet cable",
+   "qty": 1,
+   "owner": 2,
+   "cat": "Electronics & cables",
+   "status": "keep",
+   "note": "Gray",
+   "spot": "box-cords",
+   "since": "2026-12-30"
+  },
+  {
+   "id": "crd-ext-flat",
+   "name": "flat white extension cord",
+   "qty": 1,
+   "owner": 2,
+   "cat": "Electronics & cables",
+   "status": "keep",
+   "note": "Thin, long",
+   "spot": "box-cords",
+   "since": "2026-12-30"
+  },
+  {
+   "id": "crd-ext-green",
+   "name": "green outdoor extension cord",
+   "qty": 1,
+   "owner": 2,
+   "cat": "Electronics & cables",
+   "status": "keep",
+   "note": "Dark green, 3-outlet end",
+   "spot": "box-cords",
+   "since": "2026-12-30"
+  },
+  {
+   "id": "crd-hdmi",
+   "name": "HDMI cable",
+   "qty": 1,
+   "owner": 2,
+   "cat": "Electronics & cables",
+   "status": "keep",
+   "note": "Black",
+   "spot": "box-cords",
+   "since": "2026-12-30"
+  },
+  {
+   "id": "crd-hdmi-new",
+   "name": "HDMI cable",
+   "qty": 1,
+   "owner": 2,
+   "cat": "Electronics & cables",
+   "status": "keep",
+   "note": "New, sealed in its bag",
+   "spot": "box-cords",
+   "since": "2026-12-30"
+  },
+  {
+   "id": "crd-bulbs",
+   "name": "light bulbs",
+   "qty": 6,
+   "owner": 2,
+   "cat": "Batteries & bulbs",
+   "status": "keep",
+   "note": "In a white box, model ST146",
+   "spot": "box-cords",
+   "since": "2026-12-30"
+  },
+  {
+   "id": "crd-ext-orange",
+   "name": "orange outdoor extension cord",
+   "qty": 1,
+   "owner": 2,
+   "cat": "Electronics & cables",
+   "status": "keep",
+   "note": "Lighted yellow end",
+   "spot": "box-cords",
+   "since": "2026-12-30"
+  },
+  {
+   "id": "crd-strip-white",
+   "name": "power strip",
+   "qty": 1,
+   "owner": 2,
+   "cat": "Electronics & cables",
+   "status": "keep",
+   "note": "White, long cord, with switch",
+   "spot": "box-cords",
+   "since": "2026-12-30"
+  },
+  {
+   "id": "crd-lightpad",
+   "name": "satellite dish",
+   "qty": 1,
+   "owner": 2,
+   "cat": "Electronics & cables",
+   "status": "keep",
+   "note": "White flat panel, cable and wall plug wrapped around it",
+   "spot": "box-cords",
+   "since": "2026-12-30"
+  },
+  {
+   "id": "crd-ext-short",
+   "name": "short white extension cord",
+   "qty": 1,
+   "owner": 2,
+   "cat": "Electronics & cables",
+   "status": "keep",
+   "note": "New, tag still on",
+   "spot": "box-cords",
+   "since": "2026-12-30"
   },
   {
    "id": "frt-tote",
