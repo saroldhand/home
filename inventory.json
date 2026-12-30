@@ -1,5 +1,5 @@
 {
- "changed": "2026-12-30T20:31:16.524318Z",
+ "changed": "2026-12-30T20:40:12.755366Z",
  "names": [
   "Harry",
   "Lindsay"
@@ -56,10 +56,10 @@
   },
   {
    "id": "box-cords",
-   "room": "tubs",
+   "room": "laundry",
    "kind": "box",
    "label": "Cords & cables",
-   "note": "Cords, cables, batteries and bulbs kept together. Home not picked yet"
+   "note": "Cardboard box on the top shelf above the washer and dryer"
   },
   {
    "id": "front-closet",
@@ -439,17 +439,6 @@
    "cat": "Electronics & cables",
    "status": "keep",
    "note": "New, sealed in its bag",
-   "spot": "box-cords",
-   "since": "2026-12-30"
-  },
-  {
-   "id": "crd-bulbs",
-   "name": "light bulbs",
-   "qty": 6,
-   "owner": 2,
-   "cat": "Batteries & bulbs",
-   "status": "keep",
-   "note": "In a white box, model ST146",
    "spot": "box-cords",
    "since": "2026-12-30"
   },
